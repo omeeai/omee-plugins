@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "omee": {
+      "type": "http",
+      "url": "https://apiv1.omee.ai/mcp"
+    }
+  }
+}

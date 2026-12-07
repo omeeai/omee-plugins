@@ -1,0 +1,10 @@
+{
+  "name": "omee",
+  "version": "0.2.0",
+  "description": "Manage your omee properties by chat: onboard a property, set up and publish its AEO-optimised website, run offerings and promotions, and check what is missing.",
+  "author": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
+  "homepage": "https://omee.ai",
+  "privacyPolicyUrl": "https://omee.ai/privacy/",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["hospitality", "direct booking", "hotel", "villa", "vacation rental", "website", "aeo"]
+}

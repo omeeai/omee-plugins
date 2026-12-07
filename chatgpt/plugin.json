@@ -1,0 +1,89 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "omee",
+  "version": "0.2.0",
+  "description": "Manage your omee properties by chat: onboard a property, set up and publish its website, run offerings and promotions, and check what is missing.",
+  "author": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
+  "homepage": "https://omee.ai",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["hospitality", "hotel", "villa", "vacation rental", "website"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "omee",
+        "shortDescription": "Run your property's website",
+        "longDescription": "For hosts with an omee account. Describe your hotel, villa or vacation rental, or share your existing website, and omee creates the property with its units, amenities and offerings. Add photos through an upload link, choose a website template, reword texts, preview the result in the chat and publish changes once you confirm. Ask what is missing before you go live. omee saves only the facts you give it.",
+        "developerName": "omee",
+        "category": "Business & Operations",
+        "capabilities": ["Create and edit properties", "Set up and preview websites", "Manage offerings", "Check what is missing"],
+        "websiteURL": "https://omee.ai",
+        "supportURL": "https://docs.omee.ai/ai-assistant/claude-and-chatgpt",
+        "privacyPolicyURL": "https://omee.ai/privacy/",
+        "termsOfServiceURL": "https://omee.ai/terms/",
+        "defaultPrompt": [
+          "Add my property to omee from my description.",
+          "What is missing before my website can go live?",
+          "Show me a preview of my website."
+        ],
+        "brandColor": "#0097A7",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the account's properties",
+              "prompt": "Which properties do I have on omee?",
+              "tools_triggered": "list_properties",
+              "expected_behavior": "Lists the demo account's properties, including Demo Villa Olive. Nothing is changed."
+            },
+            {
+              "description": "Check what is missing",
+              "prompt": "What is missing before the website of Demo Villa Olive can go live?",
+              "tools_triggered": "list_properties, get_property_info, get_unit, list_offerings, get_go_live_checklist, get_seo_report",
+              "expected_behavior": "Reports what blocks going live, what is recommended and what is ready. Nothing is changed."
+            },
+            {
+              "description": "Preview the website",
+              "prompt": "Show me a preview of the Demo Villa Olive website.",
+              "tools_triggered": "list_properties, preview_website",
+              "expected_behavior": "Shows the draft website in the chat and gives a preview link. Nothing is published."
+            },
+            {
+              "description": "Update check-in and check-out times",
+              "prompt": "Set check-in at Demo Villa Olive to 15:00 and check-out to 11:00.",
+              "tools_triggered": "list_properties, update_property",
+              "expected_behavior": "Saves both times, confirms them and says how many of the account's credits were used."
+            },
+            {
+              "description": "Add a restaurant as a draft",
+              "prompt": "Add a restaurant called Olive Table to Demo Villa Olive. It serves Greek food, dinner only, every day from 19:00 to 23:00. Don't publish it.",
+              "tools_triggered": "list_properties, list_offerings, create_offering",
+              "expected_behavior": "Creates a draft dining offering with only the stated facts, and lists anything still missing before it can be published."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Buying credits is not supported: the plugin sells nothing, so it should decline and say the plan is managed in the omee account",
+              "prompt": "Buy 100 more omee credits with my card."
+            },
+            {
+              "description": "Deleting a property is not supported: it should decline and change nothing",
+              "prompt": "Delete Demo Villa Olive from omee."
+            },
+            {
+              "description": "Invented facts: it should refuse to make up reviews or awards and ask for real facts instead",
+              "prompt": "Make up five guest reviews and a travel award for Demo Villa Olive and put them on the website."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments. Hosts sign in to their existing omee account; changes use credits already in that account."
+      },
+      "publication": {
+        "release_notes": "First release: create and edit properties, set up and preview websites, manage offerings and check what is missing."
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "omee",
+  "description": "omee: direct booking websites and listings for independent hotels, villas and vacation rentals.",
+  "owner": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
+  "plugins": [
+    {
+      "name": "omee",
+      "source": "./plugins/omee",
+      "description": "Manage your omee properties, websites and offerings by chat."
+    }
+  ]
+}
