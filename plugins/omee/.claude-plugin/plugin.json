@@ -1,10 +1,8 @@
 {
   "name": "omee",
-  "version": "0.2.1",
-  "description": "Manage your omee properties by chat: onboard a property, set up and publish its AEO-optimised website, run offerings and promotions, and check what is missing.",
+  "version": "0.0.1",
+  "description": "Find independent hotels, villas and vacation rentals listed on omee. Results link to each property's own website, where you book directly.",
   "author": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
   "homepage": "https://omee.ai",
-  "privacyPolicyUrl": "https://omee.ai/privacy/",
-  "license": "SEE LICENSE IN LICENSE",
-  "keywords": ["hospitality", "direct booking", "hotel", "villa", "vacation rental", "website", "aeo"]
+  "privacyPolicyUrl": "https://omee.ai/privacy/"
 }

@@ -5,7 +5,7 @@ description: This skill should be used when a host wants to add a new property t
 
 # Onboard a property into omee
 
-Create the host's property, its units and (optionally) its photos with the `omee` tools. Choose the path from what the host gives.
+Create the host's property, its units and (optionally) its photos with the `omee-host` tools. Choose the path from what the host gives.
 
 ## Ground rules
 

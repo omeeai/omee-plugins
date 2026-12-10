@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "omee",
-  "version": "0.2.1",
+  "name": "omee-host",
+  "version": "0.3.0",
   "description": "Manage your omee properties by chat: onboard a property, set up and publish its website, run offerings and promotions, and check what is missing.",
   "author": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
   "homepage": "https://omee.ai",
@@ -10,7 +10,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "omee",
+        "displayName": "omee for hosts",
         "shortDescription": "Run your property's website",
         "longDescription": "For hosts with an omee account. Describe your hotel, villa or vacation rental, or share your existing website, and omee creates the property with its units, amenities and offerings. Add photos through an upload link, choose a website template, reword texts, preview the result in the chat and publish changes once you confirm. Ask what is missing before you go live. omee saves only the facts you give it.",
         "developerName": "omee",

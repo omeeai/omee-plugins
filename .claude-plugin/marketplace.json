@@ -4,9 +4,9 @@
   "owner": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
   "plugins": [
     {
-      "name": "omee",
-      "source": "./plugins/omee",
-      "description": "Manage your omee properties, websites and offerings by chat."
+      "name": "omee-host",
+      "source": "./plugins/omee-host",
+      "description": "For hosts: manage your omee properties, websites and offerings by chat."
     }
   ]
 }

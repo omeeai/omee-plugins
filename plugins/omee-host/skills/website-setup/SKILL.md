@@ -5,7 +5,7 @@ description: This skill should be used when a host wants to set up, change, prev
 
 # Set up, edit and publish a property website
 
-Websites are generated from omee's templates with their structured data built in. Never hand-write HTML or structured data; work only through the `omee` tools.
+Websites are generated from omee's templates with their structured data built in. Never hand-write HTML or structured data; work only through the `omee-host` tools.
 
 ## Ground rules
 
