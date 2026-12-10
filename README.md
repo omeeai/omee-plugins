@@ -21,7 +21,8 @@ The server's code is in `journey-plot-backend`, `modules/ai-assistant/impl/.../m
 
 Server:
 - [ ] Deploy the backend with the updated tool annotations and account link
-- [ ] Run `keycloak-mcp.sh --apply` (infrastructure repo) so grok.com can register
+- [ ] Run `keycloak-mcp.sh --apply` (infrastructure repo) before pushing a plugin that names its client: it adds the
+      `omee-claude-plugin` sign-in client used by `plugins/omee/.mcp.json`, and lets grok.com register
 - [ ] Test sign-in and a preview in Claude, ChatGPT (developer mode) and grok.com
 
 Demo account, for both reviews:

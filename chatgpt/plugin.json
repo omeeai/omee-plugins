@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "omee",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Manage your omee properties by chat: onboard a property, set up and publish its website, run offerings and promotions, and check what is missing.",
   "author": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
   "homepage": "https://omee.ai",

@@ -2,7 +2,8 @@
   "mcpServers": {
     "omee": {
       "type": "http",
-      "url": "https://apiv1.omee.ai/mcp"
+      "url": "https://apiv1.omee.ai/mcp",
+      "oauth": { "clientId": "omee-claude-plugin", "callbackPort": 47823 }
     }
   }
 }
