@@ -3,7 +3,19 @@
   "mcpServers": {
     "omee-host": {
       "type": "streamable-http",
-      "url": "https://apiv1.omee.ai/mcp"
+      "url": "https://apiv1.omee.ai/mcp/openai",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://id.omee.ai/realms/omee/protocol/openid-connect/auth",
+            "tokenUrl": "https://id.omee.ai/realms/omee/protocol/openid-connect/token",
+            "registrationUrl": "https://id.omee.ai/realms/omee/clients-registrations/openid-connect",
+            "baseScopes": ["openid", "omee:mcp"],
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
     }
   }
 }

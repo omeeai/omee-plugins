@@ -37,8 +37,11 @@ def check_plugin(name):
 
     check(claude["name"] == name and openai["name"] == name, "both plugin.json names must match the folder name")
     check(claude["version"] == openai["version"], "the two plugin.json versions differ")
+    check("icon" in claude and (plugin / claude["icon"]).is_file(), "the Claude plugin.json needs an icon that exists, e.g. ./assets/logo.png")
     check(all(list(s) == [name] for s in servers), f"each MCP config must have one server, keyed {name}")
-    check(len({s.get(name, {}).get("url") for s in servers}) == 1, "the two MCP configs point at different servers")
+    # ChatGPT signs in from tool calls, so its package uses the server's ChatGPT endpoint: <claude url>/openai
+    claude_url, chatgpt_url = (s.get(name, {}).get("url") for s in servers)
+    check(chatgpt_url == f"{claude_url}/openai", "chatgpt/<name>/mcp.json must use the Claude server URL + /openai")
     for field, limit in (("displayName", 30), ("shortDescription", 30), ("longDescription", 4000)):
         check(0 < len(ui[field]) <= limit, f"{field} must be 1-{limit} characters")
     check(len(ui["defaultPrompt"]) <= 3 and all(len(p) <= 128 for p in ui["defaultPrompt"]), "defaultPrompt: max 3, 128 characters each")

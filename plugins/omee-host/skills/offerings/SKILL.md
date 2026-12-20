@@ -1,6 +1,6 @@
 ---
 name: offerings
-description: This skill should be used when a host wants to add or manage what their property offers beyond rooms, such as a restaurant, bar, spa, gym, pool, kids club, an experience like a cooking class, tasting or tour, or venue hire / buyouts for weddings and events, or wants a promotion or pop-up on their website. Triggers include "add our restaurant", "list the spa", "we run a cooking class", "we do wedding buyouts", "publish the gym page", "create a promotion", "add a pop-up".
+description: This skill should be used when a host wants to add or manage what their property offers beyond rooms, such as a restaurant, bar, spa, gym, pool, kids club, an experience like a cooking class, tasting or tour, or venue hire / buyouts for weddings and events, or wants a promotion or pop-up on their website. Triggers include "add our restaurant", "list the spa", "we run a cooking class", "we do wedding buyouts", "publish the gym page", "create a promotion", "add a pop-up", "change the banner", "end the Christmas offer".
 ---
 
 # Offerings and promotions
@@ -33,7 +33,7 @@ An offering is a facility, dining venue, experience or venue-hire option at the 
 4. The result lists `missingToPublish`: ask the host for those next, then save them with `update_offering` (it merges `details`).
 5. Call `draft_offering_copy` (omee AI, charged) only when the host asks for the text to be written, rewritten (`adjust`) or translated (`translateFromEnglish`), never when they gave their own text. Show the draft for approval.
 6. `attach_offering_photos` with `match` words (e.g. `["pool"]`) or `mediaIds`. Tell the host which photos were added; the website preview opens by itself. If none match, they upload photos in the offering editor.
-7. Add Q&As whose answers are host facts with `update_offering` → `addFaqs`.
+7. Add Q&As whose answers are host facts with `update_offering` → `addFaqs`. Prefer questions from `list_predefined_faqs` with `scope` set to the offering's kind (DINING, FACILITY, VENUE_HIRE, EXPERIENCE); a custom question only when none fits.
 
 ## Publish
 
@@ -48,3 +48,8 @@ Create one only when the host asks. `create_promotion`:
 - `pageScope`: `landing` (home only, default) or `all`. `displayFrequency`: every-visit (default), once-per-session, once-per-day, once-per-week, once.
 - `startDate` / `endDate` and the `offer` block (`discountPercent`, `bookFrom`, `bookUntil`, `stayFrom`, `stayUntil`) only exactly as the host stated them: the offer is published to search engines as a deal.
 - Show the texts to the host before creating.
+
+## Change, end or remove a promotion
+
+1. `list_promotions`: each pop-up or banner with its dates, page scope and whether it is active.
+2. `update_promotion` with `promotionId`, only as the host asks: new texts within the limits above (show them first), `startDate` / `endDate`, `pageScope`; `end: true` ends it now; `delete: true` removes it (confirm first).
