@@ -1,11 +1,27 @@
 {
   "name": "omee-host",
+  "displayName": "omee for hosts",
   "version": "0.4.3",
   "description": "For hosts. Manage your omee properties by chat: onboard a property, set up and publish its AEO-optimised website, run offerings and promotions, and check what is missing.",
-  "author": { "name": "omee", "email": "hello@omee.ai", "url": "https://omee.ai" },
+  "author": {
+    "name": "omee",
+    "email": "hello@omee.ai",
+    "url": "https://omee.ai"
+  },
   "homepage": "https://omee.ai",
+  "repository": "https://github.com/omeeai/omee-plugins",
+  "documentationUrl": "https://docs.omee.ai/ai-assistant/claude-and-chatgpt",
   "icon": "./assets/logo.png",
   "privacyPolicyUrl": "https://omee.ai/privacy/",
+  "termsOfServiceUrl": "https://omee.ai/terms/",
   "license": "SEE LICENSE IN LICENSE",
-  "keywords": ["hospitality", "direct booking", "hotel", "villa", "vacation rental", "website", "aeo"]
+  "keywords": [
+    "hospitality",
+    "direct booking",
+    "hotel",
+    "villa",
+    "vacation rental",
+    "website",
+    "aeo"
+  ]
 }
